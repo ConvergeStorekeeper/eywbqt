@@ -1,0 +1,143 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+## config.yaml
+llm:
+  provider: "openrouter"
+  models:
+    quick_thinking: "meta-llama/llama-3.1-8b-instruct:free"
+    deep_thinking: "meta-llama/llama-3.1-8b-instruct:free"
+    sentiment_analysis: "meta-llama/llama-3.1-8b-instruct:free"
+  api_timeout: 60
+  max_retries: 3
+
+# ============================================================
+# LLM PROVIDER EXAMPLES (uncomment and configure as needed)
+# ============================================================
+
+# Auto mode - tries providers in priority order until one works
+# Requires at least one API key set in environment or local server running
+# llm:
+#   provider: "auto"
+#   models:
+#     quick_thinking: "llama-3.1-8b-instant"
+#     deep_thinking: "llama-3.1-8b-instant"
+#     sentiment_analysis: "llama-3.1-8b-instant"
+#   api_timeout: 60
+#   max_retries: 3
+
+# Groq (free tier: generous) - Get key: https://console.groq.com/keys
+# llm:
+#   provider: "groq"
+#   models:
+#     quick_thinking: "llama-3.1-8b-instant"
+#     deep_thinking: "llama-3.1-8b-instant"
+#     sentiment_analysis: "llama-3.1-8b-instant"
+#   api_timeout: 60
+#   max_retries: 3
+
+# Together AI (free tier) - Get key: https://api.together.xyz/settings/api-keys
+# llm:
+#   provider: "together"
+#   models:
+#     quick_thinking: "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo"
+#     deep_thinking: "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo"
+#     sentiment_analysis: "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo"
+#   api_timeout: 60
+#   max_retries: 3
+
+# DeepInfra (free tier) - Get key: https://deepinfra.com/dash/api_keys
+# llm:
+#   provider: "deepinfra"
+#   models:
+#     quick_thinking: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+#     deep_thinking: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+#     sentiment_analysis: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+#   api_timeout: 60
+#   max_retries: 3
+
+# Fireworks AI (free tier) - Get key: https://fireworks.ai/account/api-keys
+# llm:
+#   provider: "fireworks"
+#   models:
+#     quick_thinking: "accounts/fireworks/models/llama-v3p1-8b-instruct"
+#     deep_thinking: "accounts/fireworks/models/llama-v3p1-8b-instruct"
+#     sentiment_analysis: "accounts/fireworks/models/llama-v3p1-8b-instruct"
+#   api_timeout: 60
+#   max_retries: 3
+
+# Cerebras (free tier) - Get key: https://cloud.cerebras.ai/api-keys
+# llm:
+#   provider: "cerebras"
+#   models:
+#     quick_thinking: "llama3.1-8b"
+#     deep_thinking: "llama3.1-8b"
+#     sentiment_analysis: "llama3.1-8b"
+#   api_timeout: 60
+#   max_retries: 3
+
+# Hugging Face Inference API (free tier, rate limited) - Get key: https://huggingface.co/settings/tokens
+# llm:
+#   provider: "huggingface"
+#   models:
+#     quick_thinking: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+#     deep_thinking: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+#     sentiment_analysis: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+#   api_timeout: 60
+#   max_retries: 3
+
+# Ollama (local, free) - Install: https://ollama.ai, then: ollama pull llama3.1:8b
+# llm:
+#   provider: "ollama"
+#   models:
+#     quick_thinking: "llama3.1:8b"
+#     deep_thinking: "llama3.1:8b"
+#     sentiment_analysis: "llama3.1:8b"
+#   api_timeout: 120
+#   max_retries: 3
+
+# LM Studio (local, free) - Install: https://lmstudio.ai, load any model
+# llm:
+#   provider: "lmstudio"
+#   models:
+#     quick_thinking: "your-loaded-model-name"
+#     deep_thinking: "your-loaded-model-name"
+#     sentiment_analysis: "your-loaded-model-name"
+#   api_timeout: 120
+#   max_retries: 3
+
+# OpenAI (paid) - Get key: https://platform.openai.com/api-keys
+# llm:
+#   provider: "openai"
+#   models:
+#     quick_thinking: "gpt-4o-mini"
+#     deep_thinking: "gpt-4o"
+#     sentiment_analysis: "gpt-4o-mini"
+#   api_timeout: 60
+#   max_retries: 3
+
+data:
+  symbols: ["AAPL", "NVDA", "MSFT", "META", "GOOGL"]
+  start_date: "2024-01-01"
+  end_date: "2024-03-29"
+  news_sources: ["Bloomberg", "Yahoo", "EODHD", "FinnHub", "Reddit"]
+  technical_indicators_count: 60
+  
+trading:
+  initial_capital: 300000
+  commission_rate: 0.001
+  slippage_factor: 0.0005
+  risk_free_rate: 0.02  # 2% annual risk-free rate
+  
+risk_management:
+  max_position_size: 0.1  # 10% of portfolio per position
+  max_sector_exposure: 0.4  # 40% sector concentration limit
+  stop_loss_threshold: 0.05  # 5% stop loss
+  
+backtesting:
+  baseline_strategies: ["BuyAndHold", "MACD", "KDJRSI", "ZMR", "SMA"]
+  
+evaluation:
+  metrics: ["CumulativeReturn", "AnnualizedReturn", "SharpeRatio", "MaximumDrawdown"]
+  
+communication:
+  debate_rounds: 3  # Number of debate rounds between researchers
+  document_format: "json"

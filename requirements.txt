@@ -1,0 +1,8 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+yfinance>=1.7.0
+pandas>=3.0.0
+numpy>=2.0.0
+ta>=0.11.0
+openai>=1.0.0
+requests>=2.34.0
+PyYAML>=6.0.0
